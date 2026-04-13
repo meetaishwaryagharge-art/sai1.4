@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shree Sai Computers | Home</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        
+        :root {
+            /* Updated Color Palette */
+            --brand-sky-blue: #00BFFF; /* Deep Sky Blue */
+            --brand-gold: #D4AF37;     /* Classic Gold */
+            --brand-dark: #111111;
+            --text-gray: #444;
+            --light-bg: #f9f9f9;
+        }
+
+        body { font-family: 'Open Sans', sans-serif; color: var(--text-gray); overflow-x: hidden; }
+        h1, h2, h3, h4, h5, .logo-text { font-family: 'Montserrat', sans-serif; }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed; top: 0; width: 100%; background: #fff;
+            padding: 15px 8%; z-index: 999; display: flex;
+            justify-content: space-between; align-items: center;
+            border-bottom: 2px solid var(--brand-sky-blue);
+        }
+        .logo-text { font-weight: 700; letter-spacing: 2px; color: var(--brand-dark); }
+        .logo-text span { color: var(--brand-sky-blue); }
+        .nav-links { display: flex; list-style: none; margin: 0; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { text-decoration: none; font-weight: 600; color: #111; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--brand-sky-blue); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 70vh; width: 100%; position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: #fff; margin-top: 70px;
+        }
+        .hero-slider {
+            position: absolute; top: 0; left: 0; width: 200%; height: 100%;
+            display: flex; animation: slide 12s infinite ease-in-out;
+        }
+        .slide { width: 50%; height: 100%; background-size: cover; background-position: center; position: relative; }
+        .slide::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 30, 60, 0.7); }
+        @keyframes slide { 0%, 45% { transform: translateX(0); } 55%, 100% { transform: translateX(-50%); } }
+        
+        .hero-content { z-index: 10; padding: 20px; }
+        .hero-content h2 { color: var(--brand-gold); letter-spacing: 5px; font-size: 1.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero-content h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin: 20px 0; font-weight: 700; }
+        
+        .btn-brand {
+            padding: 15px 35px; background: var(--brand-sky-blue); color: #fff;
+            border: 2px solid var(--brand-sky-blue); font-weight: 700; text-transform: uppercase;
+            text-decoration: none; transition: 0.5s; display: inline-block;
+        }
+        .btn-brand:hover { background: var(--brand-gold); color: #fff; border-color: var(--brand-gold); }
+
+        /* --- SECTION GENERIC --- */
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-weight: 700; }
+        .section-title span { color: var(--brand-sky-blue); }
+        .line { width: 80px; height: 4px; background: var(--brand-gold); margin: 15px auto; }
+
+        /* --- CARDS & HOVERS --- */
+        .sol-card, .project-card {
+            background: #fff; border: 1px solid #eee; padding: 30px;
+            text-align: center; transition: 0.4s; border-radius: 8px; height: 100%;
+        }
+        .sol-card:hover, .project-card:hover { 
+            transform: translateY(-10px); 
+            border-color: var(--brand-sky-blue); 
+            box-shadow: 0 10px 20px rgba(0, 191, 255, 0.1);
+        }
+        .sol-card i, .icon-box i { font-size: 45px; color: var(--brand-sky-blue); margin-bottom: 20px; }
+        .text-danger, .bi-check-circle-fill, .bi-award, .bi-diagram-3 { color: var(--brand-sky-blue) !important; }
+        
+        /* Gold specific accents */
+        .bi-award, .bi-star-fill { color: var(--brand-gold) !important; }
+
+        /* --- PARTNERS --- */
+        .brand-logo { max-height: 60px; filter: grayscale(100%); transition: 0.3s; opacity: 0.7; }
+        .brand-logo:hover { filter: grayscale(0%); opacity: 1; transform: scale(1.1); }
+
+        /* --- CTA BANNER --- */
+        .cta-banner {
+            background: linear-gradient(rgba(0, 191, 255, 0.85), rgba(0, 50, 100, 0.9)), url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1920');
+            background-size: cover; background-position: center; color: #fff; text-align: center; padding: 100px 20px;
+        }
+        .btn-cta { background: var(--brand-gold); color: #fff; padding: 15px 40px; font-weight: 700; text-decoration: none; border-radius: 5px; transition: 0.3s; }
+        .btn-cta:hover { background: #fff; color: var(--brand-gold); }
+
+        /* --- FOOTER --- */
+        footer { background: #0a192f; padding: 80px 8% 30px; color: #fff; border-top: 4px solid var(--brand-gold); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; }
+        .f-col h4 { color: var(--brand-sky-blue); margin-bottom: 25px; text-transform: uppercase; letter-spacing: 1px; }
+        .f-col i { color: var(--brand-gold); margin-right: 12px; }
+
+        .whatsapp-btn {
+            position: fixed; bottom: 25px; right: 25px; background: #25D366;
+            width: 55px; height: 55px; display: flex; align-items: center;
+            justify-content: center; border-radius: 50%; color: white; font-size: 28px; z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Utility classes for the buttons you had in HTML */
+        .btn-outline-danger { border-color: var(--brand-sky-blue); color: var(--brand-sky-blue); }
+        .btn-outline-danger:hover { background: var(--brand-sky-blue); border-color: var(--brand-sky-blue); color: #fff; }
+        .border-danger { border-color: var(--brand-gold) !important; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            nav { padding: 15px 5%; }
+        }
+    
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-text">SHREE SAI <span>COMPUTERS</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="product.html">Products</a></li>
+            <li><a href="service.html">Services</a></li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1920');"></div>
+            <div class="slide" style="background-image: url('https://t3.ftcdn.net/jpg/04/93/17/98/360_F_493179828_26653vPOcw9GUbq66jPke6Sfrnuia46Z.jpg');"></div>
+        </div>
+        <div class="hero-content" data-aos="zoom-out">
+            <h2>PROTECT YOUR ASSETS</h2>
+            <h1>Simplifying IT Solutions that work for your business..</h1>
+            <p class="lead mb-4">Reliable | Secure | Scalable</p>
+            <a href="service.html" class="btn-brand me-2">Explore Services</a>
+            <a href="contactus.html" class="btn-brand">Get Free Quote</a>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-md-6" data-aos="fade-right">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c" class="img-fluid rounded shadow" alt="About Sai Computers">
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="section-title text-start mb-4">
+                        <h2 class="m-0">About <span>Shree Sai Computers</span></h2>
+                        <div class="line ms-0"></div>
+                    </div>
+                    <p>Established in <b>2016</b>, Shree Sai Computers is a trusted IT solutions provider based in Naigaon East, Vasai. We offer a complete range of IT and security solutions for homes and businesses.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-danger me-2"></i> 9+ Years of Industry Experience</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-danger me-2"></i> Certified CCTV Professionals (Nasskill India, CP Plus)</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-danger me-2"></i> Dedicated Team of 14+ Expert Professionals</li>
+                    </ul>
+                    <a href="aboutus.html" class="btn btn-outline-danger px-4 mt-3">Learn More About Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our <span>Services</span></h2>
+                <div class="line"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3" data-aos="fade-up">
+                    <div class="sol-card">
+                        <i class="bi bi-shield-lock"></i>
+                        <h5>CCTV Surveillance</h5>
+                        <p class="small text-muted">Advanced camera systems tailored for high-security environments.</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="sol-card">
+                        <i class="bi bi-laptop"></i>
+                        <h5>Computers & Laptops</h5>
+                        <p class="small text-muted">Sales, upgrades, and maintenance for enterprise hardware.</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="sol-card">
+                        <i class="bi bi-printer"></i>
+                        <h5>Printers & Peripherals</h5>
+                        <p class="small text-muted">Installation and repair of professional printing hardware.</p>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="sol-card">
+                        <i class="bi bi-fingerprint"></i>
+                        <h5>Access Control</h5>
+                        <p class="small text-muted">Biometric and RFID systems for smart asset protection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container text-center">
+            <div class="section-title">
+                <h2>Our <span>Trusted Partners</span></h2>
+                <div class="line"></div>
+                <p class="text-muted">We collaborate with global leaders to deliver top-tier technology.</p>
+            </div>
+            <div class="row align-items-center justify-content-center g-5">
+                <div class="col-6 col-md-2"><img src="https://upload.wikimedia.org/wikipedia/commons/2/29/HP_New_Logo_2D.svg" class="brand-logo img-fluid" alt="HP"></div>
+                <div class="col-6 col-md-2"><img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Dell_logo_2016.svg" class="brand-logo img-fluid" alt="Dell"></div>
+                <div class="col-6 col-md-2"><img src="https://1000logos.net/wp-content/uploads/2017/03/LG-Logo.png" class="brand-logo img-fluid" alt="LG"></div>
+                <div class="col-6 col-md-2"><img src="https://1000logos.net/wp-content/uploads/2017/06/Samsung-Logo.png" class="brand-logo img-fluid" alt="Samsung"></div>
+                <div class="col-6 col-md-2"><img src="https://upload.wikimedia.org/wikipedia/commons/4/48/CP_Plus_logo.svg" class="brand-logo img-fluid" alt="CP Plus"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Industries <span>We Serve</span></h2>
+                <div class="line"></div>
+            </div>
+            <div class="row g-4 text-center">
+                <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="400"><i class="bi bi-house fs-1 text-danger"></i><p class="mt-2 fw-bold">Infrastructure</p></div>
+                <div class="col-6 col-md-2" data-aos="zoom-in"><i class="bi bi-building fs-1 text-danger"></i><p class="mt-2 fw-bold">Manufacturing</p></div>
+                <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="100"><i class="bi bi-book fs-1 text-danger"></i><p class="mt-2 fw-bold">Education</p></div>
+                <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="200"><i class="bi bi-hospital fs-1 text-danger"></i><p class="mt-2 fw-bold">Hospitals</p></div>
+                <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="300"><i class="bi bi-briefcase fs-1 text-danger"></i><p class="mt-2 fw-bold">Corporate</p></div>
+                
+                <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="500"><i class="bi bi-buildings fs-1 text-danger"></i><p class="mt-2 fw-bold">Hotels</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Projects & <span>Achievements</span></h2>
+                <div class="line"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-up">
+                    <div class="project-card text-start">
+                        <div class="icon-box"><i class="bi bi-award"></i></div>
+                        <h5>Certified Expertise</h5>
+                        <p>Certified CCTV Surveillance Project Professionals by <b>Nasskill India</b> & <b>CP Plus</b>. We ensure every installation meets national security standards.</p>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card text-start">
+                        <div class="icon-box"><i class="bi bi-diagram-3"></i></div>
+                        <h5>Sub-Regional Distribution</h5>
+                        <p>Authorized sub-regional distributor for multiple global brands, ensuring high-quality IT infrastructure for the SME and corporate sectors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Customer <span>Testimonials</span></h2>
+                <div class="line"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6" data-aos="fade-right">
+                    <div class="p-4 bg-white border-start border-danger border-4 shadow-sm">
+                        <p class="fst-italic">"Shree Sai Computers installed a full CCTV system in our factory — excellent service and quick support!"</p>
+                        <h6 class="mb-0 fw-bold">— Amit S., Manufacturing Client</h6>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <div class="p-4 bg-white border-start border-danger border-4 shadow-sm">
+                        <p class="fst-italic">"Reliable, secure, and very professional. They transformed our office IT infrastructure seamlessly."</p>
+                        <h6 class="mb-0 fw-bold">— Rajesh P., Corporate Partner</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-banner">
+        <div class="container" data-aos="zoom-in">
+            <h2 class="display-5 fw-bold mb-3">Ready to Secure Your Business?</h2>
+            <p class="fs-4 mb-5">Call +91 92244 67881 or Chat on WhatsApp for a free quote.</p>
+            <a href="contactus.html" class="btn-cta">Request a Callback</a>
+        </div>
+    </section>
+
+    <footer style="background: #0a192f; color: #ffffff; padding: 80px 8% 30px; border-top: 4px solid #D4AF37;">
+        <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;">
+            
+            <div class="f-col">
+                <h4 style="color: #00BFFF; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; margin-bottom: 25px; border-left: 3px solid #D4AF37; padding-left: 15px;">Shree Sai Computers</h4>
+                <p style="color: #ccc; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
+                    Since 2016, we have been a trusted provider of turnkey IT and security infrastructure. We specialize in high-quality solutions for SMEs and corporate sectors across India.
+                </p>
+                <div class="amc-badge" style="display: inline-block; padding: 5px 12px; border: 1px solid #00BFFF; color: #00BFFF; font-size: 12px; font-weight: 700; border-radius: 4px;">
+                    ESTD. 2016
+                </div>
+            </div>
+
+            <div class="f-col">
+                <h4 style="color: #00BFFF; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; margin-bottom: 25px; border-left: 3px solid #D4AF37; padding-left: 15px;">Quick Links</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 12px;"><i class="fas fa-chevron-right" style="color: #D4AF37; font-size: 0.8rem; margin-right: 10px;"></i><a href="index.html" style="color: #ccc; text-decoration: none; transition: 0.3s;">Home</a></li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-chevron-right" style="color: #D4AF37; font-size: 0.8rem; margin-right: 10px;"></i><a href="aboutus.html" style="color: #ccc; text-decoration: none; transition: 0.3s;">About Us</a></li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-chevron-right" style="color: #D4AF37; font-size: 0.8rem; margin-right: 10px;"></i><a href="service.html" style="color: #ccc; text-decoration: none; transition: 0.3s;">Services</a></li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-chevron-right" style="color: #D4AF37; font-size: 0.8rem; margin-right: 10px;"></i><a href="contactus.html" style="color: #ccc; text-decoration: none; transition: 0.3s;">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="f-col">
+                <h4 style="color: #00BFFF; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; margin-bottom: 25px; border-left: 3px solid #D4AF37; padding-left: 15px;">Contact Info</h4>
+                <p style="color: #ccc; margin-bottom: 15px; display: flex; align-items: flex-start; font-size: 14px;"><i class="fas fa-map-marker-alt" style="color: #D4AF37; margin-right: 15px; margin-top: 5px;"></i> Naigaon East, Vasai, Maharashtra</p>
+                <p style="color: #ccc; margin-bottom: 15px; display: flex; align-items: center; font-size: 14px;"><i class="fas fa-envelope" style="color: #D4AF37; margin-right: 15px;"></i> shreesai.computers@live.com</p>
+                <p style="color: #ccc; margin-bottom: 15px; display: flex; align-items: center; font-size: 14px;"><i class="fas fa-phone-alt" style="color: #D4AF37; margin-right: 15px;"></i> +91 92244 67881</p>
+            </div>
+
+            <div class="f-col">
+                <h4 style="color: #00BFFF; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; margin-bottom: 25px; border-left: 3px solid #D4AF37; padding-left: 15px;">Follow Us</h4>
+                <p style="color: #ccc; margin-bottom: 20px; font-size: 14px;">Connect with us for the latest IT updates and security solutions.</p>
+                <div class="social-links" style="display: flex; gap: 15px;">
+                    <a href="#" style="width: 38px; height: 38px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #00BFFF; text-decoration: none; transition: 0.3s; border: 1px solid rgba(0,191,255,0.3);"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="width: 38px; height: 38px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #00BFFF; text-decoration: none; transition: 0.3s; border: 1px solid rgba(0,191,255,0.3);"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="width: 38px; height: 38px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #00BFFF; text-decoration: none; transition: 0.3s; border: 1px solid rgba(0,191,255,0.3);"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright" style="text-align: center; margin-top: 60px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: #777; letter-spacing: 1px;">
+            © 2026 <span style="color: #D4AF37; font-weight: 700;">SHREE SAI COMPUTERS</span>. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919224467881" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+    </script>
+</body>
+</html>

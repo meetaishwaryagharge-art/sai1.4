@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Shree Sai Computers</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        
+        :root {
+            /* Updated Color Palette */
+            --brand-sky-blue: #00BFFF; /* Deep Sky Blue */
+            --brand-gold: #D4AF37;     /* Classic Gold */
+            --brand-dark: #0a192f;     /* Midnight Navy */
+            --deep-black: #ffffff; 
+            --text-gray: #444444;
+            --font-title: 'Montserrat', sans-serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--deep-black); 
+            font-family:'Open Sans', sans-serif; 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 15px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px);
+            z-index: 1000; border-bottom: 2px solid var(--brand-sky-blue);
+            transition: 0.4s;
+        }
+        .logo-text { font-family: 'Open Sans', sans-serif; color: #1a1a1a; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+        .logo-text span { color: var(--brand-sky-blue); }
+        .nav-links { display: flex; list-style: none; margin: 0; }
+        .nav-links li { margin-left: 30px; }
+        .nav-links a { 
+            text-decoration: none; color: #1a1a1a; font-weight: 600; 
+            text-transform: uppercase; font-size: 14px; letter-spacing: 1px;
+            transition: 0.3s; font-family: 'Open Sans', sans-serif; 
+        }
+        .nav-links a:hover { color: var(--brand-sky-blue); }
+
+        /* --- PAGE HEADER --- */
+        .page-header {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 30, 60, 0.75), rgba(0, 30, 60, 0.75)), url('https://img.freepik.com/premium-photo/world-futuristic-high-tech-corporate-business-technology-background_59535-6626.jpg?w=740');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; border-bottom: 5px solid var(--brand-gold);
+            margin-top: 60px; color: white;
+        }
+        .page-header h1 { font-family: 'Open Sans', sans-serif; font-size: clamp(2.5rem, 6vw, 4rem); letter-spacing: 5px; text-transform: uppercase; margin-bottom: 15px; font-weight: 700; }
+        .page-header p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 30px; font-weight: 300; color: var(--brand-sky-blue); }
+
+        /* --- SERVICE SECTIONS --- */
+        .section-padding { padding: 80px 0; }
+        .line { width: 70px; height: 4px; background: var(--brand-gold); margin-bottom: 25px; }
+        .service-card { border: none; transition: 0.4s; margin-bottom: 30px; height: 100%; background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-bottom: 4px solid var(--brand-gold); }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0, 191, 255, 0.15); border-bottom-color: var(--brand-sky-blue); }
+        .service-card img { height: 250px; object-fit: cover; }
+        
+        .btn-brand { 
+            background: transparent; border: 2px solid var(--brand-sky-blue); color: var(--brand-sky-blue);
+            padding: 10px 25px; font-weight: bold; text-transform: uppercase; transition: 0.3s;
+            display: inline-block; text-decoration: none; border-radius: 5px; margin-top: 15px;
+        }
+        .btn-brand:hover { background: var(--brand-gold); border-color: var(--brand-gold); color: white; }
+
+        /* --- INDUSTRY GRID --- */
+        .industry-box { text-align: center; padding: 30px; background: #fff; border: 1px solid #eee; border-radius: 10px; transition: 0.3s; }
+        .industry-box i { font-size: 2.5rem; color: var(--brand-sky-blue); margin-bottom: 15px; }
+        .industry-box:hover { background: var(--brand-sky-blue); color: white; transform: scale(1.05); }
+        .industry-box:hover i { color: white; }
+
+        /* --- WHY CHOOSE US --- */
+        .why-us { background: #fdfdfd; padding: 80px 0; border-top: 1px solid #eee; }
+        .why-us h2 span { color: var(--brand-sky-blue); }
+        .check-item { display: flex; align-items: center; margin-bottom: 15px; font-size: 1.1rem; }
+        .check-item i { color: var(--brand-gold); margin-right: 15px; font-size: 1.5rem; }
+
+        /* --- INQUIRY FORM --- */
+        .inquiry-form-container { border-top: 4px solid var(--brand-sky-blue); }
+        .btn-danger { background: var(--brand-sky-blue) !important; border: none !important; transition: 0.3s; font-weight: 700; text-transform: uppercase; }
+        .btn-danger:hover { background: var(--brand-gold) !important; transform: translateY(-2px); }
+        .form-control:focus, .form-select:focus { border-color: var(--brand-sky-blue); box-shadow: 0 0 8px rgba(0, 191, 255, 0.2); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--brand-dark); padding: 80px 8% 30px; color: #fff; border-top: 4px solid var(--brand-gold); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; }
+        .f-col h4 { font-family:'Open Sans', sans-serif; color: var(--brand-sky-blue); margin-bottom: 25px; font-weight: 700; text-transform: uppercase; }
+        .f-col p, .f-col li { color: #aaa; margin-bottom: 12px; font-size: 15px; list-style: none; }
+        .f-col i { color: var(--brand-gold); margin-right: 12px; width: 20px; text-align: center; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .page-header { height: 40vh; }
+            .page-header h1 { font-size: 2.2rem; }
+        }
+    
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo-text">SHREE SAI <span>COMPUTERS</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About</a></li>
+            <li><a href="product.html">Product</a></li>
+            <li><a href="service.html" style="color: var(--brand-red);">Services</a></li>
+            <li><a href="contactus.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="page-header">
+        <div class="container text-center" data-aos="zoom-out">
+            <h1>OUR SERVICES</h1>
+            <p>End-to-End IT Solutions Tailored for Your Business Needs</p>
+            <a href="contactus.html" class="btn-brand" style="color: white; border-color: white;">Get a Free Consultation</a>
+        </div>
+    </header>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 offset-lg-2 text-center" data-aos="fade-up">
+                    <h2 class="mb-4">Complete Tech Solutions</h2>
+                    <p class="text-muted lead">At Shree Sai Computers, we specialize in providing complete IT infrastructure, security systems, and technology services designed to enhance business efficiency, reliability, and safety.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container mb-5">
+        <div class="row">
+            <div class="col-md-6 col-lg-3" data-aos="fade-up">
+                <div class="card service-card">
+                    <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=600" class="card-img-top" alt="CCTV">
+                    <div class="card-body">
+                        <h5 class="fw-bold">CCTV Surveillance</h5>
+                        <ul class="small text-muted ps-0 list-unstyled">
+                            <li><i class="fas fa-check text-danger"></i> Installation & Maintenance</li>
+                            <li><i class="fas fa-check text-danger"></i> Residential & Commercial</li>
+                            <li><i class="fas fa-check text-danger"></i> Hikvision, CP Plus</li>
+                        </ul>
+                        <a href="contactus.html" class="btn-brand">Book Site Visit</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="card service-card">
+                    <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?q=80&w=600" class="card-img-top" alt="Computing">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Computers & Laptops</h5>
+                        <ul class="small text-muted ps-0 list-unstyled">
+                            <li><i class="fas fa-check text-danger"></i> Branded Sales (HP, Dell)</li>
+                            <li><i class="fas fa-check text-danger"></i> Upgrades & Assembling</li>
+                            <li><i class="fas fa-check text-danger"></i> AMC Support Available</li>
+                        </ul>
+                        <a href="contactus.html" class="btn-brand">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="card service-card">
+                    <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?q=80&w=600" class="card-img-top" alt="Printers">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Printers & Accessories</h5>
+                        <ul class="small text-muted ps-0 list-unstyled">
+                            <li><i class="fas fa-check text-danger"></i> Branded Sales & Consumables</li>
+                            <li><i class="fas fa-check text-danger"></i> Refilling & Servicing</li>
+                            <li><i class="fas fa-check text-danger"></i> Business Setup Support</li>
+                        </ul>
+                        <a href="contactus.html" class="btn-brand">Request Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="card service-card">
+                    <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=600" class="card-img-top" alt="Access">
+                    <div class="card-body">
+                        <h5 class="fw-bold">Access Control</h5>
+                        <ul class="small text-muted ps-0 list-unstyled">
+                            <li><i class="fas fa-check text-danger"></i> Biometric Attendance</li>
+                            <li><i class="fas fa-check text-danger"></i> HR Software Integration</li>
+                            <li><i class="fas fa-check text-danger"></i> Door Access Solutions</li>
+                        </ul>
+                        <a href="contactus.html" class="btn-brand">Ask for Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding bg-light">
+        <div class="container text-center">
+            <h2 class="mb-5">Industry Solutions</h2>
+            <div class="row g-4">
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="industry-box">
+                        <i class="fas fa-industry"></i>
+                        <h6>Factories</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="industry-box">
+                        <i class="fas fa-school"></i>
+                        <h6>Education</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="industry-box">
+                        <i class="fas fa-hospital"></i>
+                        <h6>Hospitals</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="industry-box">
+                        <i class="fas fa-hotel"></i>
+                        <h6>Hotels</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="industry-box">
+                        <i class="fas fa-home"></i>
+                        <h6>Residential</h6>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                    <div class="industry-box">
+                        <i class="fas fa-building"></i>
+                        <h6>Corporate</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h2 class="mb-4">Why Choose <span>Shree Sai Computers</span>?</h2>
+                    <div class="line"></div>
+                    <div class="check-item"><i class="fas fa-shield-alt"></i> 9+ Years of Experience</div>
+                    <div class="check-item"><i class="fas fa-certificate"></i> Certified CCTV Professionals (Nasskill India)</div>
+                    <div class="check-item"><i class="fas fa-handshake"></i> Authorized Distributor for Leading Brands</div>
+                    <div class="check-item"><i class="fas fa-headset"></i> 24x7 Technical Support & AMC Services</div>
+                    <a href="contactus.html" class="btn-brand mt-4">Talk to Our IT Experts</a>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="p-4 bg-white shadow rounded">
+                        <h4>Inquiry Form</h4>
+                        <form action="#" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-6"><input type="text" class="form-control" placeholder="Your Name"></div>
+                                <div class="col-md-6"><input type="email" class="form-control" placeholder="Email Address"></div>
+                                <div class="col-12">
+                                    <select class="form-select">
+                                        <option selected disabled>Select Service Type</option>
+                                        <option>CCTV Surveillance</option>
+                                        <option>Laptop/PC Service</option>
+                                        <option>Printers</option>
+                                        <option>Access Control</option>
+                                    </select>
+                                </div>
+                                <div class="col-12"><textarea class="form-control" rows="3" placeholder="Message"></textarea></div>
+                                <div class="col-12"><button class="btn btn-danger w-100 py-3" style="background: var(--brand-red);">Submit Inquiry</button></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #0a192f; color: #ffffff; padding: 80px 8% 30px; border-top: 4px solid #D4AF37;">
+        <div class="footer-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px;">
+            
+            <div class="f-col">
+                <h4 style="color: #00BFFF; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; margin-bottom: 25px; border-left: 3px solid #D4AF37; padding-left: 15px;">Shree Sai Computers</h4>
+                <p style="color: #ccc; font-size: 14px; line-height: 1.6; margin-bottom: 20px;">
+                    Since 2016, we have been a trusted provider of turnkey IT and security infrastructure. We specialize in high-quality solutions for SMEs and corporate sectors across India.
+                </p>
+                <div class="amc-badge" style="display: inline-block; padding: 5px 12px; border: 1px solid #00BFFF; color: #00BFFF; font-size: 12px; font-weight: 700; border-radius: 4px;">
+                    ESTD. 2016
+                </div>
+            </div>
+
+            <div class="f-col">
+                <h4 style="color: #00BFFF; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; margin-bottom: 25px; border-left: 3px solid #D4AF37; padding-left: 15px;">Quick Links</h4>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 12px;"><i class="fas fa-chevron-right" style="color: #D4AF37; font-size: 0.8rem; margin-right: 10px;"></i><a href="index.html" style="color: #ccc; text-decoration: none; transition: 0.3s;">Home</a></li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-chevron-right" style="color: #D4AF37; font-size: 0.8rem; margin-right: 10px;"></i><a href="aboutus.html" style="color: #ccc; text-decoration: none; transition: 0.3s;">About Us</a></li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-chevron-right" style="color: #D4AF37; font-size: 0.8rem; margin-right: 10px;"></i><a href="service.html" style="color: #ccc; text-decoration: none; transition: 0.3s;">Services</a></li>
+                    <li style="margin-bottom: 12px;"><i class="fas fa-chevron-right" style="color: #D4AF37; font-size: 0.8rem; margin-right: 10px;"></i><a href="contactus.html" style="color: #ccc; text-decoration: none; transition: 0.3s;">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="f-col">
+                <h4 style="color: #00BFFF; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; margin-bottom: 25px; border-left: 3px solid #D4AF37; padding-left: 15px;">Contact Info</h4>
+                <p style="color: #ccc; margin-bottom: 15px; display: flex; align-items: flex-start; font-size: 14px;"><i class="fas fa-map-marker-alt" style="color: #D4AF37; margin-right: 15px; margin-top: 5px;"></i> Naigaon East, Vasai, Maharashtra</p>
+                <p style="color: #ccc; margin-bottom: 15px; display: flex; align-items: center; font-size: 14px;"><i class="fas fa-envelope" style="color: #D4AF37; margin-right: 15px;"></i> shreesai.computers@live.com</p>
+                <p style="color: #ccc; margin-bottom: 15px; display: flex; align-items: center; font-size: 14px;"><i class="fas fa-phone-alt" style="color: #D4AF37; margin-right: 15px;"></i> +91 92244 67881</p>
+            </div>
+
+            <div class="f-col">
+                <h4 style="color: #00BFFF; font-family: 'Montserrat', sans-serif; font-weight: 700; text-transform: uppercase; margin-bottom: 25px; border-left: 3px solid #D4AF37; padding-left: 15px;">Follow Us</h4>
+                <p style="color: #ccc; margin-bottom: 20px; font-size: 14px;">Connect with us for the latest IT updates and security solutions.</p>
+                <div class="social-links" style="display: flex; gap: 15px;">
+                    <a href="#" style="width: 38px; height: 38px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #00BFFF; text-decoration: none; transition: 0.3s; border: 1px solid rgba(0,191,255,0.3);"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="width: 38px; height: 38px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #00BFFF; text-decoration: none; transition: 0.3s; border: 1px solid rgba(0,191,255,0.3);"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="width: 38px; height: 38px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #00BFFF; text-decoration: none; transition: 0.3s; border: 1px solid rgba(0,191,255,0.3);"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="copyright" style="text-align: center; margin-top: 60px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: #777; letter-spacing: 1px;">
+            © 2026 <span style="color: #D4AF37; font-weight: 700;">SHREE SAI COMPUTERS</span>. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        window.onscroll = function() {
+            var nav = document.getElementById('navbar');
+            if (window.pageYOffset > 50) {
+                nav.style.background = "rgba(255, 255, 255, 0.98)";
+                nav.style.padding = "10px 8%";
+            } else {
+                nav.style.background = "rgba(255, 255, 255, 0.95)";
+                nav.style.padding = "15px 8%";
+            }
+        };
+    </script>
+</body>
+</html>
